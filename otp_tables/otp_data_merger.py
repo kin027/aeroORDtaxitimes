@@ -17,13 +17,15 @@ for otp_file in file_list:
     otp_monthly_df = pd.read_csv(otp_file).rename(columns=str.lower)  # type: ignore
 
     # Keep only rows where destination is ORD and flights are not canceled or diverted
+    # and taxi in >= 0 minutes
     otp_monthly_df = otp_monthly_df[
         (otp_monthly_df["dest"] == "ORD")
         & (otp_monthly_df["cancelled"] == 0)
         & (otp_monthly_df["diverted"] == 0)
+        & (otp_monthly_df["taxi_in"] >= 0)
     ]
 
-    # Convert DAY_OF_WEEK from number (e.g. 1) to actual day (e.g. "Monday")
+    # Convert day_of_week from number (e.g. 1) to actual day (e.g. "Monday")
     day_of_week_map = {
         1: "Monday",
         2: "Tuesday",
@@ -36,7 +38,26 @@ for otp_file in file_list:
 
     otp_monthly_df["day_of_week"] = otp_monthly_df["day_of_week"].map(day_of_week_map)
 
-    # Create new column for duration from wheels_on to crs_arr_time (wheels_on_TO_crs_arr_time)
+    # Convert month from number (e.g. 1) to actual month (e.g. "January")
+    month_map = {
+        1: "January",
+        2: "February",
+        3: "March",
+        4: "April",
+        5: "May",
+        6: "June",
+        7: "July",
+        8: "August",
+        9: "September",
+        10: "October",
+        11: "November",
+        12: "December",
+    }
+
+    otp_monthly_df["month"] = otp_monthly_df["month"].map(month_map)
+
+    # Create new column for duration from wheels_on to crs_arr_time
+    # (wheels_on_to_crs_arr_time)
     crs_mins_to_midnight = (
         otp_monthly_df["crs_arr_time"] // 100
     ) * 60 + otp_monthly_df["crs_arr_time"] % 100
@@ -51,14 +72,13 @@ for otp_file in file_list:
     # Create new column for taxi_in > 14 minutes (long_taxi_in)
     otp_monthly_df["long_taxi_in"] = otp_monthly_df["taxi_in"] > 14
 
-    # Drop dest, cancelled, diverted, taxi_in, wheels_on, year columns
+    # Drop dest, cancelled, diverted, wheels_on, year columns
     otp_monthly_df = otp_monthly_df.drop(
         columns=[
             "tail_num",
             "dest",
             "cancelled",
             "diverted",
-            "taxi_in",
             "wheels_on",
             "year",
         ]

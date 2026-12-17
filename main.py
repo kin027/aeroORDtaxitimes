@@ -21,7 +21,7 @@ SAMPLE_SIZE = 150000
 # STEP 1: Prepare the OTP data
 # ======================================================================
 def prepare_otp():
-    df = pd.read_csv(RAW_FILE)
+    df = pd.read_csv(RAW_FILE, usecols=lambda col: col != "taxi_in")
     df.columns = df.columns.str.strip().str.lower()
     label_col = LABEL.strip().lower()
 
