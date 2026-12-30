@@ -1,0 +1,39 @@
+# Canvas and layout
+figure.figsize: 9.6, 7.2
+figure.facecolor: white
+axes.facecolor: white
+figure.constrained_layout.use: True
+
+# Fonts
+font.family: sans-serif
+font.sans-serif: Helvetica, DejaVu Sans
+font.size: 12
+
+# Titles, labels, and padding
+figure.titlesize: 18
+figure.titleweight: bold
+axes.titlesize: 12
+axes.titleweight: normal
+axes.titlelocation: left
+axes.titlepad: 12
+axes.labelsize: 12
+axes.labelpad: 6
+xtick.labelsize: 12
+ytick.labelsize: 12
+xtick.major.pad: 6
+ytick.major.pad: 6
+legend.fontsize: 12
+
+# Spines and grid
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: True
+axes.grid.axis: y
+grid.alpha: 0.25
+grid.linestyle: --
+axes.xmargin: 0
+
+# Save settings
+savefig.dpi: 300
+savefig.bbox: tight
+savefig.pad_inches: 0.2
