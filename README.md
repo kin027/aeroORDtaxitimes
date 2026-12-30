@@ -12,7 +12,7 @@ I'm an avgeek (aviation enthusiast) and data nerd. At the conclusion of each fli
 
 Unfortunately, that's the reality at Chicago-O'Hare International Airport (ORD), where 
 it's very possible to [literally taxi in a circle around the 
-terminals](https://www.reddit.com/r/unitedairlines/comments/1w146zy/satisfying_full_loop_and_then_some_getting_your/). ORD is infamous among the frequent flyers for its ridiculously long taxi times. Here is the distribution of 2025 arrival taxi times into ORD, with a "long" taxi time defined as being **greater than 14 minutes**, a typical taxi-in time that airlines pad into their flight schedules:
+terminals](https://www.reddit.com/r/unitedairlines/comments/1w146zy/satisfying_full_loop_and_then_some_getting_your/). ORD is infamous among the frequent flyers for its ridiculously long taxi times. Here is the distribution of 2025 arrival taxi times into ORD, with a "long" taxi time defined as being **greater than 14 minutes**, a typical taxi in time that airlines pad into their flight schedules:
 
 ![ord_taxi_times_distribution](plots/ord_taxi_times_distribution.png)
 
