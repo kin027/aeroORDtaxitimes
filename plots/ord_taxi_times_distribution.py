@@ -25,7 +25,7 @@ pct_red = (taxi_times["long_taxi_in"] == True).mean() * 100
 pct_hidden = (taxi_times["taxi_in"] > GRAPH_CUTOFF).mean() * 100
 
 # Build plot
-fig, ax = plt.subplots()
+fig, ax = plt.subplots(num="ORD Taxi Times Distribution")
 
 N, bins, patches = ax.hist(
     taxi_times["taxi_in"],

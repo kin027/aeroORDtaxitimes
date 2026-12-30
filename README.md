@@ -10,9 +10,20 @@ A Python implementation of FOLD-SE, a rule-based explainable machine learning al
 
 I'm an avgeek (aviation enthusiast) and data nerd. At the conclusion of each flight I take, I like a long taxi in from the runway to the gate if it involves a bit of a tour of the airport. However, even I would get bored (or angsty if I'm trying to make a connection) if I start making circles around an airport.
 
-Unfortunately, that's the reality at Chicago-O'Hare International Airport (ORD), where it's very possible to [literally taxi in a circle around the terminals](https://www.reddit.com/r/unitedairlines/comments/1w146zy/satisfying_full_loop_and_then_some_getting_your/). ORD is infamous among the frequent flyers for its ridiculously long taxi times.
+Unfortunately, that's the reality at Chicago-O'Hare International Airport (ORD), where 
+it's very possible to [literally taxi in a circle around the 
+terminals](https://www.reddit.com/r/unitedairlines/comments/1w146zy/satisfying_full_loop_and_then_some_getting_your/). ORD is infamous among the frequent flyers for its ridiculously long taxi times. Here is the distribution of 2025 arrival taxi times into ORD, with a "long" taxi time defined as being **greater than 14 minutes**, a typical taxi-in time that airlines pad into their flight schedules:
 
-So, when I first learned about the FOLD-SE algorithm, I knew I had to try it out on the BTS's Airline On-Time Performance (OTP) data to explore the combination of factors that could cause an arrival into ORD to have a long taxi, **which I defined in the program as being greater than 14 minutes**.
+![ord_taxi_times_distribution](plots/ord_taxi_times_distribution.png)
+
+Some taxi ins exceeded American's (AA) or United's (UA) minimum connecting 
+time (MCT) between two domestic flights (D-D) at ORD, where both carriers operate a 
+hub. That's worse. Passengers on those flights with connections around the MCT 
+would likely have missed them, causing disruption to their travel plans.
+
+So, when I first learned about the FOLD-SE algorithm, I knew I had to try it out on the 
+BTS's Airline On-Time Performance (OTP) data to explore the combination of factors that 
+could cause an arrival into ORD to have a long taxi in.
 
 ### Key Insights
 
